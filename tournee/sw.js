@@ -1,5 +1,5 @@
 // Réseau d'abord : une mise à jour arrive dès l'ouverture suivante. Copie gardée pour rouler sans réseau.
-const C = 'drop-10', F = ['./', 'index.html', 'app.js', 'calc.js', 'nav.js', 'leaflet.js', 'leaflet.css', 'leaflet-maplibre.js', 'zxing.js', 'zxing_reader.wasm', 'maplibre-gl.js', 'maplibre-gl.css', 'barlow-500.woff2', 'barlow-700.woff2', 'manifest.webmanifest', 'icon-192.png'];
+const C = 'drop-11', F = ['./', 'index.html', 'app.js', 'calc.js', 'nav.js', 'leaflet.js', 'leaflet.css', 'leaflet-maplibre.js', 'zxing.js', 'zxing_reader.wasm', 'maplibre-gl.js', 'maplibre-gl.css', 'barlow-500.woff2', 'barlow-700.woff2', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.allSettled(F.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
